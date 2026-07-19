@@ -6,6 +6,7 @@ import {
   ButtonBuilder,
   ButtonStyle,
   ComponentType,
+  PermissionFlagsBits,
 } from "discord.js";
 import { Command } from "../interfaces/Command.js";
 
@@ -15,6 +16,7 @@ export const listUserCommand: Command = {
   data: new SlashCommandBuilder()
     .setName("listuser")
     .setDescription("Lista los miembros del servidor (con opción de filtrar por rol).")
+    .setDefaultMemberPermissions(PermissionFlagsBits.Administrator)
     .addRoleOption((option) =>
       option
         .setName("rol")

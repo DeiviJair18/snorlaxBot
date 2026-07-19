@@ -1,11 +1,12 @@
-import { SlashCommandBuilder, ChatInputCommandInteraction, EmbedBuilder } from "discord.js";
+import { SlashCommandBuilder, ChatInputCommandInteraction, EmbedBuilder, PermissionFlagsBits } from "discord.js";
 import { Command } from "../interfaces/Command.js";
 import { commands } from "../client.js";
 
 export const helpCommand: Command = {
   data: new SlashCommandBuilder()
     .setName("help")
-    .setDescription("Muestra la lista de todos los comandos disponibles en Snorlax Bot.") as SlashCommandBuilder,
+    .setDescription("Muestra la lista de todos los comandos disponibles en Snorlax Bot.")
+    .setDefaultMemberPermissions(PermissionFlagsBits.Administrator) as SlashCommandBuilder,
   async execute(interaction: ChatInputCommandInteraction) {
     const embed = new EmbedBuilder()
       .setColor("#008080") // Snorlax Teal

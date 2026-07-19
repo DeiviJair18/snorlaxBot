@@ -1,4 +1,4 @@
-import { Client, GatewayIntentBits, Partials, Collection } from "discord.js";
+import { Client, GatewayIntentBits, Partials, Collection, PermissionFlagsBits } from "discord.js";
 import { Command } from "./interfaces/Command.js";
 
 export const commands = new Collection<string, Command>();
@@ -23,6 +23,22 @@ client.on("error", (error) => {
 
 client.on("interactionCreate", async (interaction) => {
   if (!interaction.isChatInputCommand()) return;
+
+  if (!interaction.guild) {
+    await interaction.reply({
+      content: "❌ Los comandos de Snorlax Bot solo se pueden usar en servidores.",
+      ephemeral: true,
+    });
+    return;
+  }
+
+  if (!interaction.memberPermissions?.has(PermissionFlagsBits.Administrator)) {
+    await interaction.reply({
+      content: "❌ Solo los administradores pueden usar los comandos de Snorlax Bot.",
+      ephemeral: true,
+    });
+    return;
+  }
 
   const command = commands.get(interaction.commandName);
   if (!command) return;

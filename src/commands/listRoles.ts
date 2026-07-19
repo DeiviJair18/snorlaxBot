@@ -6,6 +6,7 @@ import {
   ButtonBuilder,
   ButtonStyle,
   ComponentType,
+  PermissionFlagsBits,
 } from "discord.js";
 import { Command } from "../interfaces/Command.js";
 
@@ -14,7 +15,8 @@ const ROLES_PER_PAGE = 5;
 export const listRolesCommand: Command = {
   data: new SlashCommandBuilder()
     .setName("listroles")
-    .setDescription("Muestra la lista de roles del servidor y sus respectivos miembros.") as SlashCommandBuilder,
+    .setDescription("Muestra la lista de roles del servidor y sus respectivos miembros.")
+    .setDefaultMemberPermissions(PermissionFlagsBits.Administrator) as SlashCommandBuilder,
   async execute(interaction: ChatInputCommandInteraction) {
     if (!interaction.guild) {
       await interaction.reply({

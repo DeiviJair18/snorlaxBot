@@ -14,7 +14,7 @@ export const clearRolesCommand: Command = {
   data: new SlashCommandBuilder()
     .setName("clearroles")
     .setDescription("Quita roles a los miembros del servidor (excepto administradores y bots).")
-    .setDefaultMemberPermissions(PermissionFlagsBits.ManageRoles)
+    .setDefaultMemberPermissions(PermissionFlagsBits.Administrator)
     .addRoleOption((option) =>
       option
         .setName("rol")

@@ -10,7 +10,7 @@ export const assignRoleCommand: Command = {
   data: new SlashCommandBuilder()
     .setName("assignrole")
     .setDescription("Asigna un rol masivamente a los miembros del servidor.")
-    .setDefaultMemberPermissions(PermissionFlagsBits.ManageRoles)
+    .setDefaultMemberPermissions(PermissionFlagsBits.Administrator)
     .addRoleOption((option) =>
       option
         .setName("rol")

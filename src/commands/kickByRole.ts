@@ -14,7 +14,7 @@ export const kickByRoleCommand: Command = {
   data: new SlashCommandBuilder()
     .setName("kickbyrole")
     .setDescription("Expulsa masivamente a los miembros que tengan un rol específico (con confirmación de seguridad).")
-    .setDefaultMemberPermissions(PermissionFlagsBits.KickMembers)
+    .setDefaultMemberPermissions(PermissionFlagsBits.Administrator)
     .addRoleOption((option) =>
       option
         .setName("rol")
